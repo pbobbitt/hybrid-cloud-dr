@@ -6,7 +6,7 @@
 
 https://github.com/user-attachments/assets/ea578464-f641-47f3-95fb-506a8ecf2a4a
 
-<p align="center"><i> A brief demo of the warm standby failover</i></p>
+<p align="center"><i> A brief demo of the warm standby failover (turn the sound on)</i></p>
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/azure-site-recovery.png" height="20" alt="Azure Site Recovery">
