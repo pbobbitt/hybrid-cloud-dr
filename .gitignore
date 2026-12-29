@@ -1,0 +1,11 @@
+# Azure exports hold subscription IDs and addresses, so they stay out
+template*.json
+parameters*.json
+
+# Secrets and local files
+*.env
+*.key
+*.pfx
+*.vhdx
+*.log
+Thumbs.db
