@@ -9,3 +9,7 @@ parameters*.json
 *.vhdx
 *.log
 Thumbs.db
+
+# Editable diagrams stay on my PC
+*.drawio
+*.excalidraw*

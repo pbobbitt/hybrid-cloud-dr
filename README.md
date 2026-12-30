@@ -124,7 +124,6 @@ The Azure side has been taken down, so this is a write-up with the scripts I use
 | [`fix-asr-drive.ps1`](scripts/fix-asr-drive.ps1) | Brings back the missing drive after a reboot |
 | [`create-demo-users.ps1`](scripts/create-demo-users.ps1) | Fills the test domain with 100 made-up users |
 | [`screenshots/`](screenshots) | The Azure and Cloudflare screenshots, with private details covered |
-| [`diagrams/`](diagrams) | The two architecture diagrams, editable in draw.io |
 
 </details>
 
