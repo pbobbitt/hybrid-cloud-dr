@@ -1,6 +1,6 @@
 # When the Data Center Goes Dark
 
-**How long can the business afford to be down?** For a business that runs everything from a server in its own office, this can be a nightmare to answer. For this case study I built two separate solutions. One is slightly cheaper and had the whole server running again in Azure in about 5 minutes. The other switches the website over to Azure in about 5 seconds, but a small copy of it has to run there at all times.
+**How long can the business afford to be down?** For a business that runs everything from a server in its own office, this can be a nightmare to answer. For this case study I built two separate solutions. One is cheaper and had the whole server running again in Azure in about 5 minutes. The other switches the website over to Azure in about 5 seconds, but a small copy of it has to run there at all times.
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
@@ -43,7 +43,7 @@ The catch is that it only protects the website. If the server itself is lost, yo
 
 <p align="center"><img src="assets/pilot-light.png" width="100%" alt="Architecture diagram. Visitors reach Cloudflare, which checks a health page on both sides. Normally they go to sandbox-dc in the office. The sandbox-asr appliance copies that server all day to a storage account in Azure, then a managed disk. A recovery vault, the control plane, manages the replication and failover. When the office is down, failover takes about 5 minutes: an Azure VM starts from the disk, then traffic moves to it. Practice failovers use a separate test network, reached with Azure Bastion. A strip below shows failback in four steps from Azure to the office: running from Azure while the office is fixed, changes copied back, I start the failback and the Azure VM turns off, then back in the office with copying to Azure restarted."></p>
 
-This is the cheaper one. The office server gets copied to Azure all day, but the Azure VM stays off until something goes wrong, so there's no second server to pay for. At first someone had to click a button to start the failover, which doesn't help much if nobody is watching. I added a recovery plan, took the domain controller down to test it, and the Azure VM started on its own.
+This is the cheaper one. The office server gets copied to Azure all day, but the Azure VM stays off until something goes wrong, so there's no second server to pay for. At first someone had to click a button to start the failover, which doesn't help much if nobody is watching. I added a recovery plan, took the domain controller down to test it, and the Azure VM started on its own. An automatic check noticed the server was down and started the plan.
 
 Failback works too. If I came back to this one, I'd start by giving the VM a permanent public address, since that's where Cloudflare sends visitors.
 
