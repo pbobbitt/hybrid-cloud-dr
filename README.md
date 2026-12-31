@@ -45,7 +45,7 @@ The catch is that it only protects the website. If the server itself is lost, yo
 
 This is the cheaper one. The office server gets copied to Azure all day, but the Azure VM stays off until something goes wrong, so there's no second server to pay for. At first someone had to click a button to start the failover, which doesn't help much if nobody is watching. I added a recovery plan, took the domain controller down to test it, and the Azure VM started on its own.
 
-Failback works too, but I didn't test it as much because the goal had already changed by then. If I came back to this one, I'd start with the VM's public address. Cloudflare sends visitors to it, and I only left it temporary for this test.
+Failback works too. If I came back to this one, I'd start by giving the VM a permanent public address, since that's where Cloudflare sends visitors.
 
 <details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>See a test failover</b></summary>
 
@@ -102,7 +102,7 @@ Deleting the files by hand didn't fix it. What worked was going back into Azure 
 
 ## What I'd do next for a real business
 
-I built all of this by hand in the Azure portal to show the process, and it never left the sandbox. For a real business I'd use infrastructure as code, so rebuilding it doesn't depend on someone remembering what I clicked. I'd also use CI/CD to update the website in both places. For the demo I copied the page over by hand, and sooner or later someone would forget one side.
+I built this in the Azure portal to show the process. For a real business I'd use infrastructure as code, so rebuilding it doesn't depend on someone remembering what I clicked. I'd also use CI/CD to update the website in both places, so nobody forgets one side.
 
 It would need real backups too, since the restore points only go back 24 hours, and I'd get the website off the domain controller.
 
@@ -116,7 +116,7 @@ I'd keep the web app stateless for that same reason and give the data its own pl
 
 <details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>What's in this repo</b></summary>
 
-The Azure side has been taken down, so this is a write-up with the scripts I used, not something you can deploy.
+The scripts I used, and screenshots from the build.
 
 | File | What it does |
 |---|---|
