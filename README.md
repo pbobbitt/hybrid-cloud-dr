@@ -1,6 +1,6 @@
 # When the Data Center Goes Dark
 
-**How long can the business afford to be down?** For a business that has their core services on-prem, this can be a nightmare to answer. For this case study I built two separate solutions. One is a slightly cheaper method that takes a bit longer to come back. The other is nearly instant but requires running a separate, smaller service at all times.
+**How long can the business afford to be down?** For a business that runs everything from a server in its own office, this can be a nightmare to answer. For this case study I built two separate solutions. One is slightly cheaper and had the whole server running again in Azure in about 5 minutes. The other switches the website over to Azure in about 5 seconds, but a small copy of it has to run there at all times.
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
@@ -59,7 +59,7 @@ The rest of the portal screenshots are in [`screenshots/`](screenshots).
 
 ## Warm standby keeps the website online
 
-<p align="center"><img src="assets/warm-standby.png" width="100%" alt="Architecture diagram. Visitors use one web address and reach Azure Front Door, which checks both sites every 5 seconds. The primary route goes through a Cloudflare Tunnel to sandbox-dc in the office. The failover route, used in about 5 seconds, goes to an App Service in Azure that runs the same website and is always on. Developers push each change once, and GitHub Actions or any deploy tool updates both sides. Any failed check triggers failover to Azure, and two good checks send them back on their own."></p>
+<p align="center"><img src="assets/warm-standby.png" width="100%" alt="Architecture diagram. Visitors use one web address and reach Azure Front Door, which checks both sites every 5 seconds. The primary route goes through a Cloudflare Tunnel to sandbox-dc in the office. The failover route, used in about 5 seconds, goes to an App Service in Azure that runs the same website and is always on. Marked as planned: developers push each change once, and GitHub Actions or any deploy tool updates both sides. Any failed check triggers failover to Azure, and two good checks send them back on their own."></p>
 
 This one costs more to keep around because a second copy of the website is always running in Azure. I tried to get by on the free plan, but it hit its limit after about 20 minutes, so I moved it to Basic.
 
