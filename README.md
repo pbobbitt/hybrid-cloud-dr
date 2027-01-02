@@ -4,7 +4,7 @@
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
-https://github.com/user-attachments/assets/ea578464-f641-47f3-95fb-506a8ecf2a4a
+https://github.com/user-attachments/assets/1d3c8a23-c1be-4615-be8d-866e7b8a6b94
 
 <p align="center"><i> A brief demo of the warm standby failover (turn the sound on)</i></p>
 
